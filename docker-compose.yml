@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  webserver:
+    image: nginx:alpine
+    container_name: vanilla_git_server
+    restart: always
+    volumes:
+      - .:/usr/share/nginx/html:ro
+    networks:
+      - homelab_network
+
+networks:
+  homelab_network:
+    external: true
